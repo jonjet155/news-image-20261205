@@ -7,7 +7,7 @@ W = H = 1024
 CREAM=(247,241,227); NAVY=(16,36,62); INK=(28,34,44); RED=(198,40,40)
 CORAL=(232,106,78); MUSTARD=(222,164,38); TEAL=(18,130,130); WHITE=(255,255,252)
 GREY=(92,98,108); LINE=(196,186,166); OLIVE=(126,150,92); SEA=(186,216,226)
-PINK=(252,232,228); SKY=(168,205,226); SAND=(238,214,160); DARK=(24,32,48)
+PINK=(252,232,228); SKY=(125,182,216); SAND=(238,214,160); DARK=(24,32,48)
 FD="/usr/share/fonts/truetype/dejavu/"
 def F(name,size): return ImageFont.truetype(FD+name, int(round(size)))
 def sans(s,b=False): return F("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf",s)
@@ -61,7 +61,6 @@ def hero_scene(i,x,y,w,h):
             for wy in range(y+h-bh+5,y+h-4,8):
                 d.rectangle([x+bx+5,wy,x+bx+9,wy+4],fill=MUSTARD)
                 d.rectangle([x+bx+15,wy,x+bx+19,wy+4],fill=(240,220,150))
-        d.line([x+272,y+4,x+192,y+36],fill=CORAL,width=5)
         d.polygon([(x+180,y+42),(x+200,y+28),(x+208,y+44)],fill=(255,190,90))
         d.ellipse([x+164,y+34,x+198,y+56],fill=(255,140,60))
         d.ellipse([x+174,y+40,x+192,y+52],fill=(255,210,110))
@@ -70,27 +69,32 @@ def hero_scene(i,x,y,w,h):
     elif i==2:
         clip_scene(x,y,w,h,(250,222,170))
         d.ellipse([x+w-52,y+5,x+w-24,y+33],fill=MUSTARD)
-        d.polygon([(x,y+h),(x+70,y+12),(x+140,y+h)],fill=(196,140,88))
-        d.polygon([(x+90,y+h),(x+175,y+6),(x+260,y+h)],fill=(170,112,70))
-        d.polygon([(x+200,y+h),(x+275,y+16),(x+w,y+h)],fill=(205,152,96))
+        d.polygon([(x,y+h),(x+70,y+12),(x+140,y+h)],fill=(176,118,66))
+        d.polygon([(x+90,y+h),(x+175,y+6),(x+260,y+h)],fill=(150,90,48))
+        d.polygon([(x+200,y+h),(x+275,y+16),(x+w,y+h)],fill=(185,130,74))
         d.rectangle([x,y+h-12,x+w,y+h],fill=SAND)
         for tx in (48,118,200):
-            d.polygon([(x+tx,y+h-12),(x+tx+24,y+h-40),(x+tx+48,y+h-12)],fill=TEAL,outline=(10,80,80))
-            d.polygon([(x+tx+17,y+h-12),(x+tx+24,y+h-28),(x+tx+31,y+h-12)],fill=DARK)
-        d.line([x+255,y+h-12,x+255,y+h-44],fill=DARK,width=3)
-        d.line([x+242,y+h-44,x+268,y+h-44],fill=DARK,width=3)
+            d.polygon([(x+tx,y+h-12),(x+tx+24,y+h-40),(x+tx+48,y+h-12)],fill=TEAL,outline=DARK,width=3)
+            d.polygon([(x+tx+17,y+h-12),(x+tx+24,y+h-28),(x+tx+31,y+h-12)],fill=WHITE,outline=DARK)
+        d.line([x+255,y+h-12,x+255,y+h-44],fill=DARK,width=4)
+        d.line([x+242,y+h-44,x+268,y+h-44],fill=DARK,width=4)
+        d.line([x+242,y+h-44,x+255,y+h-12],fill=DARK,width=3)
+        d.line([x+268,y+h-44,x+255,y+h-12],fill=DARK,width=3)
+        for fx,fc in [(96,(198,40,40)),(168,(30,90,168))]:
+            d.ellipse([x+fx-3,y+h-24,x+fx+3,y+h-18],fill=(240,200,160),outline=DARK)
+            d.rectangle([x+fx-3,y+h-18,x+fx+3,y+h-12],fill=fc)
         badge(x+34,y+6,"8 HOSTAGES DEAD")
     else:
         clip_scene(x,y,w,h,SKY)
-        d.rectangle([x,y+h-14,x+w,y+h],fill=(110,150,90))
-        d.rectangle([x+34,y+18,x+54,y+h-8],fill=(150,120,92))
-        d.rectangle([x+w-54,y+18,x+w-34,y+h-8],fill=(150,120,92))
+        d.rectangle([x,y+h-14,x+w,y+h],fill=(88,132,74))
+        d.rectangle([x+34,y+18,x+54,y+h-8],fill=(132,98,70),outline=DARK,width=2)
+        d.rectangle([x+w-54,y+18,x+w-34,y+h-8],fill=(132,98,70),outline=DARK,width=2)
         d.rectangle([x+28,y+8,x+w-28,y+27],fill=NAVY)
         text(x+w/2,y+17.5,"FORT HOOD · TEXAS",sans(12,True),WHITE,anchor="mm")
         d.line([x+w/2,y+27,x+w/2,y+h-10],fill=DARK,width=4)
         fx=x+w/2+2
-        for k in range(5): d.rectangle([fx,y+30+k*5,fx+44,y+35+k*5],fill=RED if k%2==0 else WHITE)
-        d.rectangle([fx,y+30,fx+19,y+40],fill=NAVY)
+        for k in range(5): d.rectangle([fx,y+30+k*5,fx+58,y+35+k*5],fill=RED if k%2==0 else WHITE)
+        d.rectangle([fx,y+30,fx+25,y+40],fill=NAVY)
         badge(x+34,y+34,"FIRST SINCE 1961",NAVY)
 
 def small_scene(i,x,y,w,h):
