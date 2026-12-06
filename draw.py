@@ -269,7 +269,7 @@ for poly in CONT:
     d.polygon(pts,fill=OLIVE,outline=(70,95,55))
 pins=[(1,30.5,50.4),(2,61.7,29.1),(3,-97.8,31.1),(4,34.4,31.5),(5,30,13),(6,45,24),
       (7,56.8,26.8),(8,-15.5,13.4),(9,-66.9,10.5),(10,116,40),(11,32.5,0.3),(12,-0.1,51.5),(13,54.4,24.4)]
-shift={2:(4,-4),4:(1,-3),5:(-2,3),6:(-3,3),7:(4,1),8:(4,0),11:(2,2),13:(0,4)}
+shift={1:(-5,0), 2:(4,-4), 4:(2,0), 5:(-2,3), 7:(0,5), 8:(2,0), 11:(2,2), 13:(0,2)}
 for n,lon,lat in sorted(pins,key=lambda p:p[0]==13):
     cx,cy=proj(lon,lat); dx,dy=shift.get(n,(0,0)); cx+=dx; cy+=dy
     d.ellipse([cx-7,cy-7,cx+7,cy+7],fill=RED,outline=WHITE,width=2)
@@ -284,7 +284,7 @@ ax,ay,aw,ah=356,642,650,249; card(ax,ay,aw,ah,fill=NAVY,outline=NAVY)
 text(ax+14,ay+9,"Also on Saturday 5 December",sans(13,True),WHITE)
 text(ax+14+tw("Also on Saturday 5 December",sans(13,True))+12,ay+11,"21 more · 14-34",sans(11,True),MUSTARD)
 also=[("Bolivia","Diesel strike in 6th day","Al Jazeera"),("Zambia","$40 HIV drug, 2 jabs a year","BBC"),
- ("Qatar","MI6 chief warns on AI, Russia","Reuters"),("Hormuz","Tanker hit, 3 hurt","Times of Israel"),
+ ("Qatar","UK spy chief warns on AI, Russia","Reuters"),("Hormuz","Tanker hit, 3 hurt","Times of Israel"),
  ("Iran","US jet downed own F-16 — claim","Reuters"),("Russia","Claims 92 drones downed","MoD"),
  ("Lebanon","Hezbollah vows protests","Reuters"),("Qatar","Guterres: Gaza fate 'punishment'","AP"),
  ("Israel","Ties Gaza exit to disarming","AP"),("Belgium","De Wever calls coalition talks","Reuters"),
