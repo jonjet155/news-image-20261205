@@ -283,14 +283,14 @@ for i,ln in enumerate(legend): text(mx+12,my+203+i*14,ln,sans(9.5),INK)
 ax,ay,aw,ah=356,642,650,249; card(ax,ay,aw,ah,fill=NAVY,outline=NAVY)
 text(ax+14,ay+9,"Also on Saturday 5 December",sans(13,True),WHITE)
 text(ax+14+tw("Also on Saturday 5 December",sans(13,True))+12,ay+11,"21 more · 14-34",sans(11,True),MUSTARD)
-also=[("Bolivia","Diesel strike in 6th day","Al Jazeera"),("Zambia","$40 HIV drug, 2 jabs a year","BBC"),
- ("Qatar","UK spy chief warns on AI, Russia","Reuters"),("Hormuz","Tanker hit, 3 hurt","Times of Israel"),
+also=[("Bolivia","Diesel strike in 6th day","Al Jazeera"),("Ukraine","Zaporizhzhia strike kills 4","Reuters"),
+ ("Saudi","Houthi missile hits Farasan pier","SPA"),("Hormuz","Tanker hit, 3 hurt","Times of Israel"),
  ("Iran","US jet downed own F-16 — claim","Reuters"),("Russia","Claims 92 drones downed","MoD"),
  ("Lebanon","Hezbollah vows protests","Reuters"),("Qatar","Guterres: Gaza fate 'punishment'","AP"),
  ("Israel","Ties Gaza exit to disarming","AP"),("Belgium","De Wever calls coalition talks","Reuters"),
  ("Tech","AI labs find crypto weak spots","AP"),("India","SpiceJet grounds scheduled flights","PTI"),
  ("Vatican","Pope's concert for the poor","CWR"),("Crypto","Bitcoin at 2024 low","FX Leaders"),
- ("US","Waltz named press secretary","AP"),("US","Mangione 'certainly not a hero'","NPR"),
+ ("US","Court denies Hasan's last stay","AP"),("US","Mangione 'certainly not a hero'","NPR"),
  ("US","Thousands march for slain chef","AP"),("Myanmar","Monks rally against ICJ case","AP"),
  ("Nauru","HIV tests for Fiji travellers","ABC"),("Afghanistan","Kunar landslide kills 3","Xinhua"),
  ("Fr. Guiana","Human-zoo dead reburied","AP")]
